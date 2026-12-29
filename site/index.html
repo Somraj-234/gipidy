@@ -27,6 +27,13 @@
   <link rel="stylesheet" href="style.css">
   <script>document.documentElement.classList.add('js')</script>
   <script src="site.js" defer></script>
+  <!-- Vercel Web Analytics and Speed Insights. The files exist only on Vercel, after both are turned on in the dashboard. -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+  </script>
+  <script src="/_vercel/insights/script.js" defer></script>
+  <script src="/_vercel/speed-insights/script.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -436,7 +443,7 @@ data: {"v": " place to start"}</pre></div>
         <div>
           <h2 id="private-title">Nosy with ChatGPT. Not with you.</h2>
           <ul class="ticks">
-            <li><b>Everything stays in your browser.</b> There is no server to send it to, and no tracking.</li>
+            <li><b>Everything stays in your browser.</b> There is no server to send it to, and no tracking in the extension.</li>
             <li><b>It works only on chatgpt.com.</b> Other sites do not exist for it.</li>
             <li><b>It does not save your sign-in.</b> It uses it to read the open chat, and that is all.</li>
             <li><b>Delete all means all.</b> One button removes the saved answers. Removing the extension removes everything.</li>
@@ -478,7 +485,7 @@ data: {"v": " place to start"}</pre></div>
   </main>
 
   <footer class="foot wrap">
-    <p>Gipidy is not connected to OpenAI.</p>
+    <p>Gipidy is not connected to OpenAI. This website counts visits and page speed with Vercel. The extension does not.</p>
     <nav aria-label="Footer">
       <a href="https://github.com/Somraj-234/gipidy">Source code</a>
       <a href="https://github.com/Somraj-234/gipidy/blob/main/LICENSE">MIT licence</a>
