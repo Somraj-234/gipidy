@@ -8,7 +8,7 @@ A small Chrome extension that shows how ChatGPT found its answer: what it search
 
 1. On this page choose **Code → Download ZIP** and unzip it into a folder you will keep.
 2. Open `chrome://extensions` and turn on **Developer mode**.
-3. Choose **Load unpacked** and pick the `extension` folder.
+3. Choose **Load unpacked**, open the unzipped `gipidy-main` folder, and pick the **`extension`** folder inside it. If Chrome says "Manifest file is missing", you picked the outer folder.
 4. Reload your ChatGPT tab and click the Gipidy button.
 
 It should also work in other Chromium browsers with a side panel, version 116 or newer.
