@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gipidy: AEO insights from ChatGPT</title>
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <header>
+      <div class="pick">
+        <button type="button" id="older" aria-label="Older question">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>
+        </button>
+        <h1 id="question">Gipidy</h1>
+        <button type="button" id="newer" aria-label="Newer question">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg>
+        </button>
+      </div>
+      <div class="about">
+        <p id="meta"></p>
+        <button type="button" id="again" hidden>Read again</button>
+        <a class="icon" id="wide" href="panel.html" target="_blank" aria-label="Open in a tab" title="Open in a tab">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 3H13v3.5M13 3 7.5 8.5M12 9.5V12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h2.5" /></svg>
+        </a>
+      </div>
+      <div role="tablist" aria-label="Views">
+        <button type="button" role="tab" id="tab-search" aria-controls="view" data-tab="search">Search</button>
+        <button type="button" role="tab" id="tab-pages" aria-controls="view" data-tab="pages">Pages</button>
+        <button type="button" role="tab" id="tab-map" aria-controls="view" data-tab="map">Map</button>
+        <button type="button" role="tab" id="tab-next" aria-controls="view" data-tab="next">What next</button>
+        <button type="button" role="tab" id="tab-ask" aria-controls="view" data-tab="ask">Ask</button>
+        <button type="button" role="tab" id="tab-all" aria-controls="view" data-tab="all">All chats</button>
+      </div>
+    </header>
+    <main id="view" role="tabpanel" tabindex="-1"></main>
+    <footer id="actions">
+      <button type="button" data-do="copy">Copy</button>
+      <button type="button" data-do="ai" title="Copy this chat with a task, to paste into any AI">AI prompt</button>
+      <button type="button" data-do="csv">CSV</button>
+      <button type="button" data-do="json">JSON</button>
+      <button type="button" data-do="raw">Raw</button>
+      <span id="said" role="status"></span>
+    </footer>
+    <script src="parse.js"></script>
+    <script src="ask.js"></script>
+    <script src="panel.js"></script>
+  </body>
+</html>
