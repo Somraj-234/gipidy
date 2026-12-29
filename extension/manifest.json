@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Gipidy: AEO insights from ChatGPT",
   "short_name": "Gipidy",
-  "version": "1.6.0",
+  "version": "1.6.2",
   "description": "See what ChatGPT searched, which pages it used, and how to get your product into its answers. Your data stays in your browser.",
   "minimum_chrome_version": "116",
   "permissions": ["storage", "unlimitedStorage", "sidePanel"],
