@@ -24,7 +24,7 @@ It should also work in other Chromium browsers with a side panel, version 116 or
 | Search | The words it searched, how you did, and what it did step by step |
 | Pages | Every page it found: cited, linked or not used |
 | Map | Which search led to which page, and to which part of the answer |
-| What next | What to improve, and a ready prompt for your agent |
+| What next | What to improve, and a ready prompt for your agent, with or without the AEO skill |
 | Ask | Asks ChatGPT your own list of questions and keeps the results over time |
 | All chats | The sites and names it uses most, over all saved answers |
 
@@ -38,6 +38,16 @@ It should also work in other Chromium browsers with a side panel, version 116 or
 | Cited or linked | It used your page | Leave that text alone, and test another question |
 
 One chat can be chance. Ask about 10 questions, change one or two things, and ask them again after a week or two.
+
+## AEO skill (optional)
+
+[`skills/aeo`](skills/aeo/SKILL.md) lets Claude Code, Codex and other agents do the whole job: write the questions, read the results, find the cause, and suggest changes to your site.
+
+```sh
+npx skills add Somraj-234/gipidy -g
+```
+
+Then say `/aeo` or "improve our AEO" in the folder of your site. It suggests Gipidy to get the data, and it also works without it. Or press **Use the AEO skill** in **What next** and paste.
 
 ## Privacy
 
