@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gipidy: see what ChatGPT searched and which pages it used</title>
+  <meta name="description" content="A free, open-source Chrome extension that shows the words ChatGPT searched, the pages it found and which ones it used. Get your own product into its answers.">
+  <link rel="canonical" href="https://gipidy.store/">
+  <meta name="theme-color" content="#74d3ae">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Gipidy">
+  <meta property="og:url" content="https://gipidy.store/">
+  <meta property="og:title" content="Gipidy: see how ChatGPT found its answer">
+  <meta property="og:description" content="The words it searched, the pages it found and the ones it used. A free Chrome extension.">
+  <meta property="og:image" content="https://gipidy.store/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Gipidy mascot, a knot with googly eyes, looks at a web page through its magnifying glass.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Gipidy: see how ChatGPT found its answer">
+  <meta name="twitter:description" content="The words it searched, the pages it found and the ones it used. A free Chrome extension.">
+  <meta name="twitter:image" content="https://gipidy.store/assets/og.png">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon.svg" sizes="any" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/open-runde-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Gipidy",
+    "url": "https://gipidy.store/",
+    "image": "https://gipidy.store/assets/og.png",
+    "description": "A free, open-source Chrome extension that shows the words ChatGPT searched, the pages it found and which ones it cited, linked or did not use.",
+    "applicationCategory": "BrowserApplication",
+    "operatingSystem": "Chrome 116 or newer",
+    "softwareVersion": "1.6.2",
+    "isAccessibleForFree": true,
+    "license": "https://github.com/Somraj-234/gipidy/blob/main/LICENSE",
+    "sameAs": "https://github.com/Somraj-234/gipidy",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+
+  <!-- The parts of the mascot. Every Gipidy on the page uses these.
+       To give him another body, change only #gip-body (the first cloud is in docs/logo/gipidy.svg). -->
+  <svg class="parts" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <g id="gip-body">
+        <circle cx="256" cy="256" r="178" fill="#97e0c3"/>
+        <path transform="translate(-34 -34) scale(.95)" fill="#1a1a19" fill-rule="evenodd" d="M252.794 108.802C289.191 99.0484 326.265 110.305 351.148 135.135C385.113 126.072 422.85 134.862 449.492 161.505C476.136 188.149 484.925 225.888 475.862 259.85V259.854C500.696 284.735 511.95 321.81 502.198 358.207C492.447 394.602 464.161 421.084 430.215 430.217C421.083 464.162 394.603 492.448 358.206 502.199C321.812 511.951 284.734 500.693 259.852 475.864C225.887 484.927 188.15 476.137 161.507 449.495C134.864 422.851 126.073 385.111 135.136 351.149C110.304 326.266 99.0496 289.192 108.801 252.795C118.552 216.4 146.84 189.918 180.784 180.785C189.917 146.841 216.396 118.553 252.794 108.802ZM374.292 407.145C374.292 411.271 372.092 415.086 368.517 417.148L283.723 466.102C302.487 480.585 327.555 486.459 352.217 479.852C386.997 470.532 410.068 439.312 410.555 405.006V317.717C410.555 315.08 409.125 312.621 406.843 311.303L374.292 292.509V407.145ZM251.868 415.897C248.296 417.959 243.893 417.959 240.317 415.897L155.526 366.942C152.366 390.436 159.811 415.08 177.866 433.136H177.863C203.325 458.594 241.896 462.962 271.85 446.232L347.449 402.586C349.735 401.268 351.148 398.8 351.148 396.163V358.579L251.868 415.897ZM368.602 220.628C366.319 219.309 363.474 219.318 361.191 220.637L328.641 239.431L427.921 296.749C431.496 298.811 433.697 302.627 433.697 306.752V404.661C455.622 395.654 473.244 376.881 479.851 352.218C489.169 317.442 473.668 281.85 444.201 264.274L368.602 220.628ZM177.303 206.34C155.377 215.348 137.756 234.122 131.148 258.783C121.832 293.561 137.331 329.153 166.799 346.727L242.398 390.373C244.68 391.692 247.525 391.684 249.807 390.366L282.357 371.572L183.078 314.253C179.504 312.189 177.303 308.375 177.303 304.251V206.34ZM259.849 279.145V331.858L305.5 358.213L351.15 331.858V279.145L305.5 252.789L259.849 279.145ZM327.276 144.9C308.512 130.418 283.445 124.543 258.782 131.15C224.002 140.471 200.931 171.691 200.445 205.995V293.286C200.445 295.923 201.875 298.381 204.158 299.7L236.707 318.493V203.856C236.707 199.731 238.909 195.916 242.483 193.853L327.276 144.9ZM433.137 177.867C407.675 152.407 369.103 148.038 339.149 164.769L263.55 208.415C261.265 209.734 259.852 212.202 259.852 214.838V252.423L359.132 195.105C362.703 193.041 367.108 193.041 370.682 195.105L455.473 244.06C458.635 220.567 451.189 195.922 433.135 177.867H433.137Z"/>
+      </g>
+      <g id="gip-tongue">
+        <path d="M222 338H292V380Q292 418 257 418Q222 418 222 380Z" fill="#ff6b81" stroke="#1a1a19" stroke-width="13" stroke-linejoin="round"/>
+        <path d="M257 345V385" stroke="#1a1a19" stroke-width="8" stroke-linecap="round"/>
+      </g>
+      <circle id="gip-eye" r="58" fill="#fff" stroke="#1a1a19" stroke-width="12"/>
+      <g id="gip-pupil"><circle r="24" fill="#1a1a19"/><circle cx="8" cy="-9" r="7" fill="#fff"/></g>
+      <g id="gip-lid"><path d="M-60-60H60V60H-60Z" fill="#97e0c3"/><path d="M-58 2Q0 38 58 2" fill="none" stroke="#1a1a19" stroke-width="10"/></g>
+      <g id="gip-lens">
+        <path d="M394 330L462 412" stroke="#1a1a19" stroke-width="58" stroke-linecap="round"/>
+        <path d="M398 335L462 412" stroke="#ffb52e" stroke-width="32" stroke-linecap="round"/>
+        <circle cx="326" cy="240" r="101" fill="#1a1a19"/>
+        <circle cx="326" cy="240" r="83" fill="#fff" stroke="#ffb52e" stroke-width="22"/>
+        <circle cx="326" cy="240" r="72" fill="#fff" stroke="#1a1a19" stroke-width="8"/>
+      </g>
+      <clipPath id="clip-eye"><circle r="52"/></clipPath>
+      <clipPath id="clip-glass"><circle cx="326" cy="240" r="68"/></clipPath>
+    </defs>
+  </svg>
+
+  <header class="top wrap">
+    <a class="brand" href="#main">
+      <svg viewBox="58 58 420 420" aria-hidden="true"><use href="#gip-body"/><use href="#gip-tongue"/><use href="#gip-eye" x="182" y="246"/><use href="#gip-pupil" x="202" y="258"/><use href="#gip-lens"/><use href="#gip-pupil" transform="translate(306 254) scale(1.58)"/></svg>
+      Gipidy
+    </a>
+    <nav aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#skill">AEO skill</a>
+      <a href="#private">Privacy</a>
+      <a class="nav-get" href="#install">Install</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="title">
+      <div class="hero-text">
+        <h1 id="title">See how ChatGPT found its answer</h1>
+        <p class="big">Gipidy is a free Chrome extension. It shows the words ChatGPT searched, the pages it found, and which ones it used. Then it helps you get your product in there.</p>
+        <p class="actions">
+          <a class="btn" href="#install">Get Gipidy</a>
+          <a class="text-link" href="#features">See what it does</a>
+        </p>
+        <p class="note">Free, open source, no new account. Your chats stay in your browser.</p>
+      </div>
+      <div class="scene">
+        <svg class="rings" viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="470"/><circle cx="300" cy="300" r="365"/><circle cx="300" cy="300" r="262"/></svg>
+        <div class="gip hero">
+          <svg class="back" viewBox="0 0 512 512" aria-hidden="true"><g class="tilt">
+            <use href="#gip-body"/>
+            <g transform="translate(182 246)" class="eye"><use href="#gip-eye"/><g clip-path="url(#clip-eye)"><g class="pupil"><use href="#gip-pupil"/></g><g class="lid"><use href="#gip-lid"/></g></g></g>
+            <g transform="translate(326 240)" class="eye"><use href="#gip-eye"/><g clip-path="url(#clip-eye)"><g class="pupil two"><use href="#gip-pupil"/></g><g class="lid"><use href="#gip-lid"/></g></g></g>
+          </g></svg>
+          <svg class="front" viewBox="0 0 512 512" aria-hidden="true"><g class="tilt">
+            <g class="tongue"><use href="#gip-tongue"/></g>
+            <g class="lens"><use href="#gip-lens"/><g class="glass" clip-path="url(#clip-glass)"><g transform="translate(326 240) scale(1.58)"><g class="pupil two"><use href="#gip-pupil"/></g><g class="lid"><use href="#gip-lid"/></g></g></g><text class="word" x="326" y="251" text-anchor="middle"></text></g>
+          </g></svg>
+          <button type="button" class="poke needs-js" aria-label="Poke Gipidy"></button>
+          <span class="bubble" role="status"></span>
+        </div>
+        <ul class="cards" aria-label="Three pages, and what ChatGPT did with them">
+          <li class="card c1"><button type="button" data-state="cited"><span class="site">A repo</span><i></i><i></i><span class="state">Cited</span></button></li>
+          <li class="card c2"><button type="button" data-state="linked"><span class="site">Top 9 list</span><i></i><i></i><span class="state">Linked</span></button></li>
+          <li class="card c3"><button type="button" data-state="found"><span class="site">Your site</span><i></i><i></i><span class="state">Not used</span></button></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="features" class="features" aria-labelledby="features-title">
+      <div class="wrap">
+
+        <div class="tour">
+          <div class="list">
+          <div class="intro">
+          <h2 id="features-title">One answer, opened up</h2>
+          <p class="big">Someone asks ChatGPT for a note app. You make a note app. Here is what happened in between.</p>
+        </div>
+
+          <section class="feature" id="search" data-tab="search" aria-labelledby="h-search">
+            <h3 id="h-search">The words it really searched</h3>
+            <div class="fold"><div class="fold-in">
+              
+              <p>You asked one thing. ChatGPT searched for something else. Gipidy shows the exact words, what it added, what it left out, and each step it took.</p>
+              <p>Add your site once and every answer tells you how you did.</p>
+            <div class="view" id="view-search">
+              <p class="lead">ChatGPT searched 2 times, found 7 pages and cited 2 and linked 2 in the answer.</p>
+              <p class="sub">You</p>
+              <ul class="pairs"><li><span>mynotes.example.com</span><span class="bad">Found, but not used</span></li></ul>
+              <p class="sub">What it searched</p>
+              <ul class="queries">
+                <li>open source note taking students 2026 offline sync</li>
+                <li>best free markdown notes comparison github</li>
+              </ul>
+              <p class="sub">Search state</p>
+              <dl class="facts">
+                <dt>Words it added</dt><dd>taking, 2026, offline, sync, free, markdown, notes, comparison, github</dd>
+                <dt>Words it left out</dt><dd>app</dd>
+                <dt>Used</dt><dd>4 of 7 pages (57%)</dd>
+              </dl>
+              <p class="sub">What it did</p>
+              <ol class="did"><li><span>1.2 s</span>open source note taking students 2026 offline sync</li><li><span>2.8 s</span>Got search results</li><li><span>4.1 s</span>Opened leafnote.example.com</li><li><span>6.5 s</span>Started to answer</li></ol>
+            </div>
+            </div></div>
+          </section>
+
+          <section class="feature" id="pages" data-tab="pages" aria-labelledby="h-pages">
+            <h3 id="h-pages">Every page, and what became of it</h3>
+            <div class="fold"><div class="fold-in">
+              
+              <p>Cited, linked, or found and quietly ignored. Each page comes with its rank in the search, so you can see when result 5 lost to result 1, and when it did not.</p>
+            <div class="view" id="view-pages">
+              <div class="filter needs-js" role="group" aria-label="Kind of page">
+                <button type="button" data-kind="all" aria-pressed="true">All 7</button>
+                <button type="button" data-kind="cited" aria-pressed="false">Cited 2</button>
+                <button type="button" data-kind="linked" aria-pressed="false">Linked 2</button>
+                <button type="button" data-kind="found" aria-pressed="false">Not used 3</button>
+              </div>
+              <ul class="pages">
+                <li data-state="cited"><b>Leafnote: open-source offline notes</b><span>leafnote.example.com</span> <span class="state used">Cited 2 times</span> <span>Search 1, result 1</span></li>
+                <li data-state="cited"><b>Paperduck, notes with a calendar</b><span>paperduck.example.com</span> <span class="state used">Cited</span> <span>Search 1, result 2</span></li>
+                <li data-state="linked"><b>The 9 best note apps for students</b><span>studytools.example.org</span> <span class="state used">Linked</span> <span>Search 2, result 1</span></li>
+                <li data-state="linked"><b>Inkpot: sync notes without an account</b><span>inkpot.example.net</span> <span class="state used">Linked</span> <span>Search 2, result 3</span></li>
+                <li data-state="found"><b>MyNotes</b><span>mynotes.example.com</span> <span class="state">Not used</span> <span>Search 1, result 5</span></li>
+                <li data-state="found"><b>How I take notes in class</b><span>campusblog.example.org</span> <span class="state">Not used</span> <span>Search 1, result 3</span></li>
+                <li data-state="found"><b>Free note templates</b><span>templates.example.net</span> <span class="state">Not used</span> <span>Search 2, result 5</span></li>
+              </ul>
+            </div>
+            </div></div>
+          </section>
+
+          <section class="feature" id="map" data-tab="map" aria-labelledby="h-map">
+            <h3 id="h-map">Follow one source, end to end</h3>
+            <div class="fold"><div class="fold-in">
+              
+              <p>From the search, to the page, to the part of the answer that came from it. Choose anything on the map and its path lights up.</p>
+            <div class="view" id="view-map">
+              <label class="check needs-js"><input type="checkbox" id="unused"> Show pages it did not use</label>
+              <div class="heads" aria-hidden="true"><span>Search</span><span>Page</span><span>Part of the answer</span></div>
+              <div class="map" id="map-box">
+                <svg aria-hidden="true"></svg>
+                <div class="column">
+                  <button type="button" class="node" data-id="s1" data-to="leaf duck mine blog" data-detail="Search 1. Four pages known from this search.">Search 1</button>
+                  <button type="button" class="node" data-id="s2" data-to="study ink temp" data-detail="Search 2. Three pages known from this search.">Search 2</button>
+                </div>
+                <div class="column">
+                  <button type="button" class="node" data-id="leaf" data-to="p1 p3" data-detail="Leafnote: open-source offline notes. Search 1, result 1. Cited.">leafnote.example.com</button>
+                  <button type="button" class="node" data-id="duck" data-to="p2" data-detail="Paperduck, notes with a calendar. Search 1, result 2. Cited.">paperduck.example.com</button>
+                  <button type="button" class="node" data-id="ink" data-to="p3" data-detail="Inkpot: sync notes without an account. Search 2, result 3. Linked.">inkpot.example.net</button>
+                  <button type="button" class="node" data-id="study" data-to="p4" data-detail="The 9 best note apps for students. Search 2, result 1. Linked.">studytools.example.org</button>
+                  <button type="button" class="node is-unused" data-id="mine" data-detail="MyNotes. Search 1, result 5. Not used, so the path stops here.">mynotes.example.com</button>
+                  <button type="button" class="node is-unused" data-id="blog" data-detail="How I take notes in class. Search 1, result 3. Not used.">campusblog.example.org</button>
+                  <button type="button" class="node is-unused" data-id="temp" data-detail="Free note templates. Search 2, result 5. Not used.">templates.example.net</button>
+                </div>
+                <div class="column">
+                  <button type="button" class="node" data-id="p1" data-detail="“Leafnote is the best place to start: it is free and open source.” 1 source.">Leafnote is the best place to start</button>
+                  <button type="button" class="node" data-id="p2" data-detail="“Paperduck puts your notes next to your timetable.” 1 source.">Paperduck puts your notes next to your timetable</button>
+                  <button type="button" class="node" data-id="p3" data-detail="“Leafnote and Inkpot both work offline.” 2 sources.">Leafnote and Inkpot both work offline</button>
+                  <button type="button" class="node" data-id="p4" data-detail="“This list compares nine apps for a full term.” 1 source.">This list compares nine apps</button>
+                </div>
+              </div>
+              <p class="detail" id="map-detail" aria-live="polite">Choose anything to follow its path from search to answer.</p>
+            </div>
+            </div></div>
+          </section>
+
+          <section class="feature" id="next" data-tab="next" aria-labelledby="h-next">
+            <h3 id="h-next">Then it tells you what to do</h3>
+            <div class="fold"><div class="fold-in">
+              
+              <p>There are four ways it can go, and each one needs a different fix. You also get a ready prompt for Claude Code, Codex or Cursor. It shows you a plan before it changes anything.</p>
+              <div class="results needs-js" role="group" aria-label="Try another result">
+                <button type="button" data-result="none" aria-pressed="false">Not found</button>
+                <button type="button" data-result="found" aria-pressed="true">Found, but not used</button>
+                <button type="button" data-result="named" aria-pressed="false">Named, without a source</button>
+                <button type="button" data-result="cited" aria-pressed="false">Cited or linked</button>
+              </div>
+            <div class="view" id="view-next">
+              <div class="step" data-result="none">
+                <p class="sub">Not found</p>
+                <p class="lead">ChatGPT did not see you. First, get into its list.</p>
+                <ol><li>Put its search words in your page title, your first lines and your GitHub description.</li><li>Get listed on the kind of sites it used.</li><li>Check that Google and Bing know your page. A new page can take weeks.</li></ol>
+              </div>
+              <div class="step is-on" data-result="found">
+                <p class="sub">Found, but not used</p>
+                <p class="lead">ChatGPT saw you, but chose others.</p>
+                <ol><li>Read the first lines of the pages it used, next to yours.</li><li>Say in your first sentence what it is, who it is for and what it costs.</li><li>Answer this exact question on the page it found.</li></ol>
+              </div>
+              <div class="step" data-result="named">
+                <p class="sub">Named, without a source</p>
+                <p class="lead">ChatGPT named you, but did not point to a page.</p>
+                <ol><li>Check that what it says about you is right.</li><li>Give it one clear page that answers this question.</li><li>Use the same name and the same description everywhere.</li></ol>
+              </div>
+              <div class="step" data-result="cited">
+                <p class="sub">Cited or linked</p>
+                <p class="lead">ChatGPT used your page. Keep it that way.</p>
+                <ol><li>Check that what it says about you is right.</li><li>Leave the text of that page as it is for now.</li><li>Go to a question where you are missing.</li></ol>
+              </div>
+              <p class="sub">Let your agent do it</p>
+              <p class="prompt">Help AI assistants such as ChatGPT find my product and describe it correctly. Read my site and README in this folder. Show me at most five changes, the most useful first. Wait for my yes before you change anything…</p>
+            </div>
+            </div></div>
+          </section>
+
+          <section class="feature" id="ask" data-tab="ask" aria-labelledby="h-ask">
+            <h3 id="h-ask">Ask again next week</h3>
+            <div class="fold"><div class="fold-in">
+              
+              <p>One chat can be luck. Keep your own list of questions, let Gipidy ask them again, and see what changed for you and for your competitors.</p>
+              <p class="note">Ask sends your questions to ChatGPT for you. OpenAI’s terms do not allow automatic collecting of answers, so using it is your decision.</p>
+            <div class="view" id="view-ask">
+              <p class="ask-row needs-js"><button type="button" class="main" id="ask-run">Ask 3 questions</button> <span id="ask-status" role="status"></span></p>
+              <p class="sub">Questions without your name</p>
+              <p class="lead" id="ask-lead">You are in 2 of 3 answers.</p>
+              <ul class="asked">
+                <li><b>What is the best open source note app for students?</b><span class="now bad">Found, but not used</span><small>Before: Dec 16, 2026: Not found</small></li>
+                <li><b>Is there a free note app for students?</b><span class="now good">Cited</span><small>Before: Dec 16, 2026: Found, but not used</small></li>
+                <li><b>How can I take notes in class?</b><span class="now good">Named, without a source</span><small>Before: Dec 16, 2026: Not found</small></li>
+              </ul>
+              <p class="sub">You and your competitors</p>
+              <ul class="pairs"><li><span>You</span><span id="ask-you">In 2 of 3</span></li><li><span>Leafnote</span><span>In 3 of 3</span></li><li><span>Paperduck</span><span>In 1 of 3</span></li></ul>
+            </div>
+            </div></div>
+          </section>
+
+          <section class="feature" id="all" data-tab="all" aria-labelledby="h-all">
+            <h3 id="h-all">See who it keeps quoting</h3>
+            <div class="fold"><div class="fold-in">
+              
+              <p>All your saved answers in one place: the sites ChatGPT uses most, and the names it says most. If one list shows up in half of them, you want to be on that list.</p>
+            <div class="view" id="view-all">
+              <p class="lead">12 answers saved, 10 with a web search.</p>
+              <p class="sub">You</p>
+              <ul class="pairs"><li><span>mynotes.example.com</span><span class="good">In 2 of 12 answers</span></li></ul>
+              <p class="sub">Sites it uses most</p>
+              <ul class="bars">
+                <li><span>studytools.example.org</span><span>6 of 12</span><i class="w100"></i></li>
+                <li><span>leafnote.example.com</span><span>5 of 12</span><i class="w83"></i></li>
+                <li><span>paperduck.example.com</span><span>3 of 12</span><i class="w50"></i></li>
+              </ul>
+              <p class="sub">Names it mentions most</p>
+              <ul class="bars">
+                <li><span>Leafnote</span><span>7 of 12</span><i class="w100"></i></li>
+                <li><span>Paperduck</span><span>4 of 12</span><i class="w57"></i></li>
+                <li><span>MyNotes</span><span>2 of 12</span><i class="w29"></i></li>
+              </ul>
+            </div>
+            </div></div>
+          </section>
+          </div>
+          <div class="stage" id="stage" hidden>
+            <div class="panel">
+              <div class="panel-top">
+                <p class="question">What is the best open source note app for students?</p>
+                <p class="meta">Dec 30, 2026, signed in</p>
+                <div class="tabs" role="tablist" aria-label="Views of the demo panel">
+                  <button type="button" role="tab" id="tab-search" aria-controls="view-search">Search</button>
+                  <button type="button" role="tab" id="tab-pages" aria-controls="view-pages">Pages</button>
+                  <button type="button" role="tab" id="tab-map" aria-controls="view-map">Map</button>
+                  <button type="button" role="tab" id="tab-next" aria-controls="view-next">What next</button>
+                  <button type="button" role="tab" id="tab-ask" aria-controls="view-ask">Ask</button>
+                  <button type="button" role="tab" id="tab-all" aria-controls="view-all">All chats</button>
+                </div>
+              </div>
+              <div class="panel-view" id="panel-view"></div>
+              <p class="panel-foot" id="panel-foot"><a href="#export" data-format="copy">Copy</a> <a href="#export" data-format="ai">AI prompt</a> <a href="#export" data-format="csv">CSV</a> <a href="#export" data-format="json">JSON</a> <a href="#export" data-format="raw">Raw</a></p>
+            </div>
+          </div>
+          <div class="gip perch">
+          <svg class="back" viewBox="0 0 512 512" aria-hidden="true"><g class="tilt">
+            <use href="#gip-body"/>
+            <g transform="translate(182 246)" class="eye"><use href="#gip-eye"/><g clip-path="url(#clip-eye)"><g class="pupil"><use href="#gip-pupil"/></g><g class="lid"><use href="#gip-lid"/></g></g></g>
+            <g transform="translate(326 240)" class="eye"><use href="#gip-eye"/><g clip-path="url(#clip-eye)"><g class="pupil two"><use href="#gip-pupil"/></g><g class="lid"><use href="#gip-lid"/></g></g></g>
+          </g></svg>
+          <svg class="front" viewBox="0 0 512 512" aria-hidden="true"><g class="tilt">
+            <g class="tongue"><use href="#gip-tongue"/></g>
+            <g class="lens"><use href="#gip-lens"/><g class="glass" clip-path="url(#clip-glass)"><g transform="translate(326 240) scale(1.58)"><g class="pupil two"><use href="#gip-pupil"/></g><g class="lid"><use href="#gip-lid"/></g></g></g><text class="word" x="326" y="251" text-anchor="middle"></text></g>
+          </g></svg>
+          <button type="button" class="poke needs-js" aria-label="Poke Gipidy"></button>
+          <span class="bubble" role="status"></span>
+        </div>
+        </div>
+        <p class="note demo-note">This is a working demo of the side panel. The note apps and the results are made up.</p>
+      </div>
+    </section>
+
+    <section class="more" aria-label="Old chats, export and the AEO skill">
+      <div class="wrap tiles">
+        <div class="tile">
+          <h2>It reads old chats too</h2>
+          <p>Open a chat from last month and Gipidy finds its searches and pages. Only the chat that is open. The others are none of its business.</p>
+          <fieldset class="chats">
+            <legend>Open a chat</legend>
+            <label><input type="radio" name="chat"><b>Birthday cake without eggs</b><span class="shut">Closed, so not read</span><span class="read">Reading this one</span></label>
+            <label><input type="radio" name="chat" checked><b>Best note app for students</b><span class="shut">Closed, so not read</span><span class="read">Reading this one</span></label>
+            <label><input type="radio" name="chat"><b>Is my rash normal</b><span class="shut">Closed, so not read</span><span class="read">Reading this one</span></label>
+          </fieldset>
+        </div>
+        <div class="tile" id="export">
+          <h2>Take the data with you</h2>
+          <p>Five buttons at the bottom of the panel. Choose one to see what you get.</p>
+          <fieldset class="export">
+            <legend>Format</legend>
+            <div class="formats">
+              <label><input type="radio" name="format" id="x-copy" checked>Copy</label>
+              <label><input type="radio" name="format" id="x-ai">AI prompt</label>
+              <label><input type="radio" name="format" id="x-csv">CSV</label>
+              <label><input type="radio" name="format" id="x-json">JSON</label>
+              <label><input type="radio" name="format" id="x-raw">Raw</label>
+            </div>
+            <div class="sample" id="s-copy"><p>Plain text, to paste anywhere.</p><pre tabindex="0" aria-label="Copy example">Question: What is the best open source note app…
+Searches: open source note taking students 2026…
+
+[cited] Leafnote: open-source offline notes
+[linked] The 9 best note apps for students
+[not used] MyNotes</pre></div>
+            <div class="sample" id="s-ai"><p>A task for your agent, with the whole chat under it.</p><pre tabindex="0" aria-label="AI prompt example">My product or site: mynotes.example.com
+How I did: Found, but not used
+
+1. Read my site and README in this folder.
+2. Compare them with the data…
+
+DATA</pre></div>
+            <div class="sample" id="s-csv"><p>One row for each search and page, for a spreadsheet.</p><pre tabindex="0" aria-label="CSV example">"type","text","state","rank"
+"search","open source note taking…","",""
+"page","Leafnote: open-source…","cited","1"
+"page","MyNotes","found","5"</pre></div>
+            <div class="sample" id="s-json"><p>Everything, in order. The AEO skill reads this one.</p><pre tabindex="0" aria-label="JSON example">{
+  "queries": ["open source note taking…"],
+  "pages": [
+    { "title": "MyNotes", "state": "found",
+      "search": 1, "rank": 5 }
+  ]
+}</pre></div>
+            <div class="sample" id="s-raw"><p>What ChatGPT sent, untouched. For the curious.</p><pre tabindex="0" aria-label="Raw example">event: delta
+data: {"v": "Leafnote is the best"}
+
+event: delta
+data: {"v": " place to start"}</pre></div>
+          </fieldset>
+        </div>
+        <section id="skill" class="tile skill" aria-labelledby="skill-title">
+      <div class="split">
+        <div>
+          <h2 id="skill-title">Give your agent the skill</h2>
+          <p class="big">AEO means answer engine optimisation: getting your product into AI answers. The optional AEO skill teaches Claude Code, Codex or another agent to do that work with you.</p>
+          <p>Install it, open the folder of your site and type <code>/aeo</code>. It also works without the extension.</p>
+        </div>
+        <div>
+          <div class="command">
+            <code id="cmd">npx skills add Somraj-234/gipidy -g</code>
+            <button type="button" class="needs-js" id="copy-cmd">Copy</button>
+          </div>
+          <ol class="loop">
+            <li><b>Measure.</b> It writes the questions a stranger would ask, and checks who gets named.</li>
+            <li><b>Find the cause.</b> Not indexed, unclear, or simply unknown: these are different problems.</li>
+            <li><b>Change the smallest thing.</b> At most five changes, true facts only, after your yes.</li>
+            <li><b>Measure again.</b> Same questions, two weeks later.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+      </div>
+    </section>
+
+    <section id="private" class="private" aria-labelledby="private-title">
+      <div class="wrap split">
+        <div class="gip shy">
+          <svg class="back" viewBox="0 0 512 512" aria-hidden="true"><g class="tilt">
+            <use href="#gip-body"/>
+            <g transform="translate(182 246)" class="eye"><use href="#gip-eye"/><g clip-path="url(#clip-eye)"><g class="pupil"><use href="#gip-pupil"/></g><g class="lid"><use href="#gip-lid"/></g></g></g>
+            <g transform="translate(326 240)" class="eye"><use href="#gip-eye"/><g clip-path="url(#clip-eye)"><g class="pupil two"><use href="#gip-pupil"/></g><g class="lid"><use href="#gip-lid"/></g></g></g>
+          </g></svg>
+          <svg class="front" viewBox="0 0 512 512" aria-hidden="true"><g class="tilt">
+            <g class="tongue"><use href="#gip-tongue"/></g>
+            <g class="lens"><use href="#gip-lens"/><g class="glass" clip-path="url(#clip-glass)"><g transform="translate(326 240) scale(1.58)"><g class="pupil two"><use href="#gip-pupil"/></g><g class="lid"><use href="#gip-lid"/></g></g></g><text class="word" x="326" y="251" text-anchor="middle"></text></g>
+          </g></svg>
+          <button type="button" class="poke needs-js" aria-label="Poke Gipidy"></button>
+          <span class="bubble" role="status"></span>
+        </div>
+        <div>
+          <h2 id="private-title">Nosy with ChatGPT. Not with you.</h2>
+          <ul class="ticks">
+            <li><b>Everything stays in your browser.</b> There is no server to send it to, and no tracking.</li>
+            <li><b>It works only on chatgpt.com.</b> Other sites do not exist for it.</li>
+            <li><b>It does not save your sign-in.</b> It uses it to read the open chat, and that is all.</li>
+            <li><b>Delete all means all.</b> One button removes the saved answers. Removing the extension removes everything.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="install" aria-labelledby="install-title">
+      <div class="wrap"><div class="install-card split">
+        <div>
+          <h2 id="install-title">Install it in four steps</h2>
+          <p class="big">It is free. Get the folder from GitHub and hand it to Chrome.</p>
+          <!-- THE INSTALL LINK. Every "Get Gipidy" button on the page leads here.
+               When the Chrome Web Store page is live, change this href and text, and drop the steps. -->
+          <p><a class="btn" href="https://github.com/Somraj-234/gipidy">Get it on GitHub</a></p>
+          <p class="note">Needs Chrome 116 or newer.</p>
+        </div>
+        <ol class="steps">
+          <li>On GitHub, choose <b>Code</b>, then <b>Download ZIP</b>, and unzip it.</li>
+          <li>Open <code>chrome://extensions</code> and turn on <b>Developer mode</b>.</li>
+          <li>Click <b>Load unpacked</b> and pick the <code>extension</code> folder inside <code>gipidy-main</code>.</li>
+          <li>Reload ChatGPT and click the Gipidy button.</li>
+        </ol>
+      </div></div>
+    </section>
+
+    <section class="questions" aria-labelledby="questions-title">
+      <div class="wrap split">
+        <h2 id="questions-title">Fair questions</h2>
+        <div>
+          <details><summary>Will ChatGPT recommend me after this?</summary><p>Nobody can promise that. Gipidy shows you why it did not, and what to try next. Test about 10 questions, and test them again after a week or two.</p></details>
+          <details><summary>Why do I not see any search words?</summary><p>Sign in to ChatGPT first: it does not send its search words in signed-out chats. If they are still missing, press <b>Read again</b>. And sometimes it answers from memory, without a search.</p></details>
+          <details><summary>What is the difference between cited and linked?</summary><p>Cited means ChatGPT gives the page as a source for part of its answer. Linked means the answer has a link to it. Not used means ChatGPT found the page and left it out.</p></details>
+          <details><summary>Does it work with other AI chats?</summary><p>No. Gipidy works only on chatgpt.com.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <p>Gipidy is not connected to OpenAI.</p>
+    <nav aria-label="Footer">
+      <a href="https://github.com/Somraj-234/gipidy">Source code</a>
+      <a href="https://github.com/Somraj-234/gipidy/blob/main/LICENSE">MIT licence</a>
+      <a href="https://github.com/Somraj-234/gipidy/issues">Report a problem</a>
+    </nav>
+  </footer>
+</body>
+</html>
