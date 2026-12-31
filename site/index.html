@@ -37,22 +37,136 @@
   <script src="/_vercel/insights/script.js" defer></script>
   <script src="/_vercel/speed-insights/script.js" defer></script>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Gipidy",
-    "url": "https://www.gipidy.store/",
-    "image": "https://www.gipidy.store/assets/og.png",
-    "description": "A free, open-source Chrome extension that shows the web search queries ChatGPT used, the pages it found and which ones it cited, linked or did not use. Exports CSV and JSON.",
-    "applicationCategory": "BrowserApplication",
-    "operatingSystem": "Chrome 116 or newer",
-    "softwareVersion": "1.6.2",
-    "isAccessibleForFree": true,
-    "license": "https://github.com/Somraj-234/gipidy/blob/main/LICENSE",
-    "installUrl": "https://chromewebstore.google.com/detail/gipidy-aeo-insights-from/fdbgmpcghliclmdjijpdooljkeihpjka",
-    "sameAs": ["https://chromewebstore.google.com/detail/gipidy-aeo-insights-from/fdbgmpcghliclmdjijpdooljkeihpjka", "https://github.com/Somraj-234/gipidy"],
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://www.gipidy.store/#organization",
+  "name": "Gipidy",
+  "url": "https://www.gipidy.store/",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https://www.gipidy.store/assets/icon-512.png",
+    "width": 512,
+    "height": 512
+  },
+  "description": "Makers of Gipidy, a free, open-source Chrome extension that shows how ChatGPT found its answer.",
+  "founder": {
+    "@type": "Person",
+    "@id": "https://somraj.net/#person",
+    "name": "Somraj",
+    "url": "https://somraj.net"
+  },
+  "sameAs": [
+    "https://github.com/Somraj-234/gipidy"
+  ],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer support",
+    "url": "https://github.com/Somraj-234/gipidy/issues"
   }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://www.gipidy.store/#website",
+  "name": "Gipidy",
+  "url": "https://www.gipidy.store/",
+  "inLanguage": "en",
+  "publisher": {
+    "@id": "https://www.gipidy.store/#organization"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://www.gipidy.store/#app",
+  "name": "Gipidy",
+  "url": "https://www.gipidy.store/",
+  "image": "https://www.gipidy.store/assets/og.png",
+  "description": "A free, open-source Chrome extension that shows the web search queries ChatGPT used, the pages it found and which ones it cited, linked or did not use. Exports CSV and JSON.",
+  "applicationCategory": "BrowserApplication",
+  "operatingSystem": "Chrome 116 or newer",
+  "softwareVersion": "1.6.2",
+  "isAccessibleForFree": true,
+  "license": "https://github.com/Somraj-234/gipidy/blob/main/LICENSE",
+  "installUrl": "https://chromewebstore.google.com/detail/gipidy-aeo-insights-from/fdbgmpcghliclmdjijpdooljkeihpjka",
+  "sameAs": [
+    "https://chromewebstore.google.com/detail/gipidy-aeo-insights-from/fdbgmpcghliclmdjijpdooljkeihpjka",
+    "https://github.com/Somraj-234/gipidy"
+  ],
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "@id": "https://somraj.net/#person",
+    "name": "Somraj",
+    "url": "https://somraj.net"
+  },
+  "publisher": {
+    "@id": "https://www.gipidy.store/#organization"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://www.gipidy.store/#faq",
+  "url": "https://www.gipidy.store/",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@id": "https://www.gipidy.store/#website"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I extract ChatGPT’s search queries?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Open a chat, open Gipidy, and the search queries are on the first tab. Copy them, or export them as CSV or JSON. You can also do it by hand, without an extension."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will ChatGPT recommend me after this?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nobody can promise that. Gipidy shows you why it did not, and what to try next. Test about 10 questions, and test them again after a week or two. There is research on what makes AI answers use a page, and OpenAI explains which crawler your site must let in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do I not see any search words?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sign in to ChatGPT first: it does not send its search words in signed-out chats. If they are still missing, press Read again. And sometimes it answers from memory, without a search."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between cited and linked?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cited means ChatGPT gives the page as a source for part of its answer. Linked means the answer has a link to it. Not used means ChatGPT found the page and left it out."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work with other AI chats?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. For now, we only support chatgpt.com."
+      }
+    }
+  ]
+}
   </script>
 </head>
 <body>
