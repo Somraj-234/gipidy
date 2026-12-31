@@ -1,0 +1,23 @@
+# Gipidy
+
+> Gipidy is a free, open-source Chrome extension that shows how ChatGPT found its answer: the web search queries it used, the pages it found, and which ones it cited, linked or did not use. It helps people get their own product into AI answers (AEO).
+
+- Works only on chatgpt.com, in Chrome 116 or newer. Sign in to ChatGPT to see its search queries.
+- Shows words ChatGPT added or left out, the rank of each page, and a map from search to page to part of the answer.
+- Asks your own list of questions again over time, and compares you with competitors.
+- Exports text, an AI prompt, CSV, JSON and the raw data.
+- Data stays in the browser. No server, no account, no tracking in the extension.
+- Not connected to OpenAI.
+
+## Install
+
+- [Chrome Web Store](https://chromewebstore.google.com/detail/gipidy-aeo-insights-from/fdbgmpcghliclmdjijpdooljkeihpjka): free
+- [Source code on GitHub](https://github.com/Somraj-234/gipidy): MIT licence
+- AEO skill for coding agents: `npx skills add Somraj-234/gipidy -g`, then `/aeo`
+
+## Pages
+
+- [Home](https://www.gipidy.store/): features and a working demo
+- [How to see ChatGPT's search queries](https://www.gipidy.store/see-chatgpt-search-queries/): with an extension, or by hand
+- [Why ChatGPT does not mention you](https://www.gipidy.store/why-chatgpt-does-not-mention-you/): five reasons and what to do for each
+- [Privacy policy](https://www.gipidy.store/privacy/)

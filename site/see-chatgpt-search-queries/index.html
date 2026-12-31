@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to see ChatGPT’s search queries (with or without an extension)</title>
+  <meta name="description" content="See the exact web search queries ChatGPT used for an answer: with a free Chrome extension, or by hand in the developer tools.">
+  <link rel="canonical" href="https://www.gipidy.store/see-chatgpt-search-queries/">
+  <meta name="theme-color" content="#74d3ae">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Gipidy">
+  <meta property="og:url" content="https://www.gipidy.store/see-chatgpt-search-queries/">
+  <meta property="og:title" content="How to see ChatGPT’s search queries">
+  <meta property="og:description" content="See the exact web search queries ChatGPT used for an answer: with a free Chrome extension, or by hand in the developer tools.">
+  <meta property="og:image" content="https://www.gipidy.store/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="icon" href="/assets/favicon.svg" sizes="any" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+  </script>
+  <script src="/_vercel/insights/script.js" defer></script>
+  <script src="/_vercel/speed-insights/script.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to see ChatGPT’s search queries",
+  "description": "See the exact web search queries ChatGPT used for an answer: with a free Chrome extension, or by hand in the developer tools.",
+  "url": "https://www.gipidy.store/see-chatgpt-search-queries/",
+  "image": "https://www.gipidy.store/assets/og.png",
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Gipidy",
+    "url": "https://www.gipidy.store/"
+  }
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="top wrap">
+    <a class="brand" href="/"><img src="/assets/favicon.svg" width="40" height="40" alt="">Gipidy</a>
+    <nav aria-label="Main">
+      <a href="/#features">Features</a>
+      <a href="/#skill">AEO skill</a>
+      <a href="/#private">Privacy</a>
+      <a class="nav-code" href="https://github.com/Somraj-234/gipidy" aria-label="Open source on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>Open source</span></a>
+      <a class="nav-get" href="/#install">Install</a>
+    </nav>
+  </header>
+  <main id="main" class="paper">
+    <article class="wrap article">
+      <h1>How to see ChatGPT’s search queries</h1>
+      <p class="note">Updated <time datetime="2026-12-31">December 31, 2026</time></p>
+
+      <p class="big">ChatGPT does not search the web with your question. It writes its own search queries. You can see them with a browser extension such as Gipidy, or by hand in Chrome’s developer tools.</p>
+      <p>This is not a secret. OpenAI’s help page says that ChatGPT search <a href="https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt">typically rewrites your question into one or more targeted queries</a>. People also call this query fan-out.</p>
+
+      <h2>With an extension</h2>
+      <ol>
+        <li>Add <a href="https://chromewebstore.google.com/detail/gipidy-aeo-insights-from/fdbgmpcghliclmdjijpdooljkeihpjka">Gipidy from the Chrome Web Store</a>. It is free.</li>
+        <li>Sign in to ChatGPT. It does not send its search queries in signed-out chats.</li>
+        <li>Ask a question that needs the web, or open an old chat.</li>
+        <li>Open Gipidy. The <b>Search</b> tab lists each query, and the words ChatGPT added or left out.</li>
+      </ol>
+      <p>The <b>Pages</b> tab then shows every page it found: cited, linked or not used. You can copy the result, or export it as CSV or JSON.</p>
+
+      <h2 id="by-hand">By hand, without an extension</h2>
+      <ol>
+        <li>Open ChatGPT in Chrome and press <kbd>F12</kbd>. Choose the <b>Network</b> tab.</li>
+        <li>Type <code>conversation</code> in the filter field.</li>
+        <li>Ask your question and wait for the answer.</li>
+        <li>Click the request that carries the answer, and open <b>EventStream</b> or <b>Response</b>.</li>
+        <li>Search in it for <code>search_model_queries</code> or <code>search_queries</code>.</li>
+      </ol>
+      <p>This works for one answer. It is slow for ten, and the names can change when ChatGPT changes.</p>
+
+      <h2>An example</h2>
+      <p>A made-up example, in the style of the real ones:</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Example"><table>
+        <tr><th scope="row">Question</th><td>What is the best open source note app for students?</td></tr>
+        <tr><th scope="row">Search query</th><td>open source note taking students 2026 offline sync</td></tr>
+      </table></div>
+      <p>It added “offline”, “sync” and the year, and left out “app”. If your note app works offline and your page never says so, it is harder to find.</p>
+
+      <h2>When there are no queries</h2>
+      <ul>
+        <li><b>You are signed out.</b> Sign in and ask again.</li>
+        <li><b>It answered from memory.</b> Not every answer uses a web search.</li>
+        <li><b>ChatGPT did not send them.</b> Reload the chat. The saved copy sometimes has them.</li>
+      </ul>
+
+      <h2>What to do with them</h2>
+      <p>Compare the queries with your page title, your first lines and your description. If a word is true for your product and missing there, add it. If ChatGPT still leaves you out, read <a href="/why-chatgpt-does-not-mention-you/">why ChatGPT does not mention you</a>.</p>
+      <aside class="get" aria-label="Get Gipidy">
+        <p class="big">Gipidy shows all of this next to your chat. Free and open source.</p>
+        <p><a class="btn" href="https://chromewebstore.google.com/detail/gipidy-aeo-insights-from/fdbgmpcghliclmdjijpdooljkeihpjka" target="_blank" rel="noopener">Add to Chrome</a></p>
+      </aside>
+    </article>
+  </main>
+
+  <footer class="foot wrap">
+    <div>
+      <p>Made by <a class="by" href="https://somraj.net" rel="author">somraj<span>.net</span></a></p>
+      <p>Gipidy is not connected to OpenAI.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="https://chromewebstore.google.com/detail/gipidy-aeo-insights-from/fdbgmpcghliclmdjijpdooljkeihpjka">Chrome Web Store</a>
+      <a href="https://github.com/Somraj-234/gipidy">Source code</a>
+      <a href="https://github.com/Somraj-234/gipidy/blob/main/LICENSE">MIT licence</a>
+      <a href="https://github.com/Somraj-234/gipidy/issues">Report a problem</a>
+      <a href="/privacy/">Privacy policy</a>
+    </nav>
+  </footer>
+</body>
+</html>

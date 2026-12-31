@@ -2,14 +2,20 @@
 
 # Gipidy
 
-A free Chrome extension that shows how ChatGPT found its answer, and helps you get your product into it.
+A free, open-source Chrome extension that shows ChatGPT's web search queries, the pages it found and which ones it cited. It helps you get your product into AI answers.
 
-- **See its searches:** the exact words ChatGPT looked for.
+**[Add to Chrome](https://chromewebstore.google.com/detail/gipidy-aeo-insights-from/fdbgmpcghliclmdjijpdooljkeihpjka)** · [Website](https://www.gipidy.store/)
+
+- **See its searches:** the exact search queries ChatGPT used. Copy them, or export CSV and JSON.
 - **See its sources:** the pages it cited, linked or did not use.
 - **See how you did:** add your site and check every answer.
 - **Know what to do next:** clear steps and a ready prompt for your AI agent.
 
 ## Install
+
+[Add Gipidy to Chrome](https://chromewebstore.google.com/detail/gipidy-aeo-insights-from/fdbgmpcghliclmdjijpdooljkeihpjka), reload ChatGPT and click the Gipidy button.
+
+### From the code
 
 1. Choose **Code → Download ZIP** on this page and unzip it.
 2. Open `chrome://extensions` and turn on **Developer mode**.

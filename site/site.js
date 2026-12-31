@@ -97,7 +97,7 @@ gips.forEach((gip) => {
 // ---------------- sound ----------------
 const sound = new Audio('assets/gipidy.mp3');
 sound.preload = 'auto';
-all('.hero .btn, .poke').forEach((b) => b.addEventListener('click', () => { // "Get Gipidy" and every mascot
+all('.hero .btn, .poke').forEach((b) => b.addEventListener('click', () => { // "Add to Chrome" at the top, and every mascot
   sound.currentTime = 0; // a fast second click starts it again
   sound.play().catch(() => {}); // the page is fine without it
 }));

@@ -3,26 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gipidy: see what ChatGPT searched and which pages it used</title>
-  <meta name="description" content="A free, open-source Chrome extension that shows the words ChatGPT searched, the pages it found and which ones it used. Get your own product into its answers.">
-  <link rel="canonical" href="https://gipidy.store/">
+  <title>Gipidy: see ChatGPT’s search queries and sources</title>
+  <meta name="description" content="A free, open-source Chrome extension that shows the search queries ChatGPT used, the pages it found, and which ones it cited. Get your own product into its answers.">
+  <link rel="canonical" href="https://www.gipidy.store/">
   <meta name="theme-color" content="#74d3ae">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Gipidy">
-  <meta property="og:url" content="https://gipidy.store/">
+  <meta property="og:url" content="https://www.gipidy.store/">
   <meta property="og:title" content="Gipidy: see how ChatGPT found its answer">
-  <meta property="og:description" content="The words it searched, the pages it found and the ones it used. A free Chrome extension.">
-  <meta property="og:image" content="https://gipidy.store/assets/og.png">
+  <meta property="og:description" content="Its search queries, the pages it found and the ones it cited. A free Chrome extension.">
+  <meta property="og:image" content="https://www.gipidy.store/assets/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="The Gipidy mascot, a knot with googly eyes, looks at a web page through its magnifying glass.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Gipidy: see how ChatGPT found its answer">
-  <meta name="twitter:description" content="The words it searched, the pages it found and the ones it used. A free Chrome extension.">
-  <meta name="twitter:image" content="https://gipidy.store/assets/og.png">
-  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <meta name="twitter:description" content="Its search queries, the pages it found and the ones it cited. A free Chrome extension.">
+  <meta name="twitter:image" content="https://www.gipidy.store/assets/og.png">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/icon-192.png" sizes="192x192" type="image/png">
   <link rel="icon" href="assets/favicon.svg" sizes="any" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="assets/fonts/open-runde-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script>document.documentElement.classList.add('js')</script>
@@ -39,15 +41,16 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "Gipidy",
-    "url": "https://gipidy.store/",
-    "image": "https://gipidy.store/assets/og.png",
-    "description": "A free, open-source Chrome extension that shows the words ChatGPT searched, the pages it found and which ones it cited, linked or did not use.",
+    "url": "https://www.gipidy.store/",
+    "image": "https://www.gipidy.store/assets/og.png",
+    "description": "A free, open-source Chrome extension that shows the web search queries ChatGPT used, the pages it found and which ones it cited, linked or did not use. Exports CSV and JSON.",
     "applicationCategory": "BrowserApplication",
     "operatingSystem": "Chrome 116 or newer",
     "softwareVersion": "1.6.2",
     "isAccessibleForFree": true,
     "license": "https://github.com/Somraj-234/gipidy/blob/main/LICENSE",
-    "sameAs": "https://github.com/Somraj-234/gipidy",
+    "installUrl": "https://chromewebstore.google.com/detail/gipidy-aeo-insights-from/fdbgmpcghliclmdjijpdooljkeihpjka",
+    "sameAs": ["https://chromewebstore.google.com/detail/gipidy-aeo-insights-from/fdbgmpcghliclmdjijpdooljkeihpjka", "https://github.com/Somraj-234/gipidy"],
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
   }
   </script>
@@ -91,6 +94,7 @@
       <a href="#features">Features</a>
       <a href="#skill">AEO skill</a>
       <a href="#private">Privacy</a>
+      <a class="nav-code" href="https://github.com/Somraj-234/gipidy" aria-label="Open source on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>Open source</span></a>
       <a class="nav-get" href="#install">Install</a>
     </nav>
   </header>
@@ -99,9 +103,9 @@
     <section class="hero wrap" aria-labelledby="title">
       <div class="hero-text">
         <h1 id="title">See how ChatGPT found its answer</h1>
-        <p class="big">Gipidy is a free Chrome extension. It shows the words ChatGPT searched, the pages it found, and which ones it used. Then it helps you get your product in there.</p>
+        <p class="big">Gipidy is a free Chrome extension. It shows ChatGPT’s search queries, the pages it found, and which ones it cited. Then it helps you get your product in there.</p>
         <p class="actions">
-          <a class="btn" href="#install">Get Gipidy</a>
+          <a class="btn" href="https://chromewebstore.google.com/detail/gipidy-aeo-insights-from/fdbgmpcghliclmdjijpdooljkeihpjka" target="_blank" rel="noopener">Add to Chrome</a>
           <a class="text-link" href="#features">See what it does</a>
         </p>
         <p class="note">Free, open source, no new account. Your chats stay in your browser.</p>
@@ -143,7 +147,7 @@
             <h3 id="h-search">The words it really searched</h3>
             <div class="fold"><div class="fold-in">
               
-              <p>You asked one thing. ChatGPT searched for something else. Gipidy shows the exact words, what it added, what it left out, and each step it took.</p>
+              <p>You asked one thing. ChatGPT <a href="https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt">rewrites it into its own searches</a>. Gipidy shows the exact search queries, what it added, what it left out, and each step it took.</p>
               <p>Add your site once and every answer tells you how you did.</p>
             <div class="view" id="view-search">
               <p class="lead">ChatGPT searched 2 times, found 7 pages and cited 2 and linked 2 in the answer.</p>
@@ -230,7 +234,7 @@
             <h3 id="h-next">Then it tells you what to do</h3>
             <div class="fold"><div class="fold-in">
               
-              <p>There are four ways it can go, and each one needs a different fix. You also get a ready prompt for Claude Code, Codex or Cursor. It shows you a plan before it changes anything.</p>
+              <p>There are four ways it can go, and <a href="/why-chatgpt-does-not-mention-you/">each one needs a different fix</a>. You also get a ready prompt for Claude Code, Codex or Cursor. It shows you a plan before it changes anything.</p>
               <div class="results needs-js" role="group" aria-label="Try another result">
                 <button type="button" data-result="none" aria-pressed="false">Not found</button>
                 <button type="button" data-result="found" aria-pressed="true">Found, but not used</button>
@@ -448,6 +452,7 @@ data: {"v": " place to start"}</pre></div>
             <li><b>It does not save your sign-in.</b> It uses it to read the open chat, and that is all.</li>
             <li><b>Delete all means all.</b> One button removes the saved answers. Removing the extension removes everything.</li>
           </ul>
+          <p class="after">It is short, so read the whole <a href="/privacy/">privacy policy</a>. Or read <a href="https://github.com/Somraj-234/gipidy">the code</a>.</p>
         </div>
       </div>
     </section>
@@ -455,41 +460,52 @@ data: {"v": " place to start"}</pre></div>
     <section id="install" class="install" aria-labelledby="install-title">
       <div class="wrap"><div class="install-card split">
         <div>
-          <h2 id="install-title">Install it in four steps</h2>
-          <p class="big">It is free. Get the folder from GitHub and hand it to Chrome.</p>
-          <!-- THE INSTALL LINK. Every "Get Gipidy" button on the page leads here.
-               When the Chrome Web Store page is live, change this href and text, and drop the steps. -->
-          <p><a class="btn" href="https://github.com/Somraj-234/gipidy">Get it on GitHub</a></p>
-          <p class="note">Needs Chrome 116 or newer.</p>
+          <h2 id="install-title">Add it to Chrome</h2>
+          <p class="big">It is free, and it takes one click. The code is open, so you can check what it does.</p>
+          <p><a class="btn" href="https://chromewebstore.google.com/detail/gipidy-aeo-insights-from/fdbgmpcghliclmdjijpdooljkeihpjka" target="_blank" rel="noopener">Add to Chrome</a></p>
+          <p class="note">Needs Chrome 116 or newer. Rather build it yourself? <a href="https://github.com/Somraj-234/gipidy#from-the-code">Get it on GitHub</a>.</p>
         </div>
         <ol class="steps">
-          <li>On GitHub, choose <b>Code</b>, then <b>Download ZIP</b>, and unzip it.</li>
-          <li>Open <code>chrome://extensions</code> and turn on <b>Developer mode</b>.</li>
-          <li>Click <b>Load unpacked</b> and pick the <code>extension</code> folder inside <code>gipidy-main</code>.</li>
-          <li>Reload ChatGPT and click the Gipidy button.</li>
+          <li>Click <b>Add to Chrome</b> in the Chrome Web Store.</li>
+          <li>Open ChatGPT and sign in. If it was already open, reload it once.</li>
+          <li>Click the puzzle icon in Chrome and choose <b>Gipidy</b>.</li>
+          <li>Ask something, or open an old chat.</li>
         </ol>
       </div></div>
     </section>
 
     <section class="questions" aria-labelledby="questions-title">
       <div class="wrap split">
-        <h2 id="questions-title">Fair questions</h2>
         <div>
-          <details><summary>Will ChatGPT recommend me after this?</summary><p>Nobody can promise that. Gipidy shows you why it did not, and what to try next. Test about 10 questions, and test them again after a week or two.</p></details>
+          <h2 id="questions-title">Fair questions</h2>
+          <p class="after">Longer answers:</p>
+          <ul class="guides">
+            <li><a href="/see-chatgpt-search-queries/">How to see ChatGPT’s search queries</a></li>
+            <li><a href="/why-chatgpt-does-not-mention-you/">Why ChatGPT does not mention you</a></li>
+          </ul>
+        </div>
+        <div>
+          <details><summary>Can I extract ChatGPT’s search queries?</summary><p>Yes. Open a chat, open Gipidy, and the search queries are on the first tab. Copy them, or export them as CSV or JSON. You can also do it <a href="/see-chatgpt-search-queries/#by-hand">by hand, without an extension</a>.</p></details>
+          <details><summary>Will ChatGPT recommend me after this?</summary><p>Nobody can promise that. Gipidy shows you why it did not, and what to try next. Test about 10 questions, and test them again after a week or two. There is <a href="https://arxiv.org/abs/2311.09735">research on what makes AI answers use a page</a>, and OpenAI explains <a href="https://developers.openai.com/api/docs/bots">which crawler your site must let in</a>.</p></details>
           <details><summary>Why do I not see any search words?</summary><p>Sign in to ChatGPT first: it does not send its search words in signed-out chats. If they are still missing, press <b>Read again</b>. And sometimes it answers from memory, without a search.</p></details>
           <details><summary>What is the difference between cited and linked?</summary><p>Cited means ChatGPT gives the page as a source for part of its answer. Linked means the answer has a link to it. Not used means ChatGPT found the page and left it out.</p></details>
-          <details><summary>Does it work with other AI chats?</summary><p>No. Gipidy works only on chatgpt.com.</p></details>
+          <details><summary>Does it work with other AI chats?</summary><p>No. For now, we only support chatgpt.com.</p></details>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="foot wrap">
-    <p>Gipidy is not connected to OpenAI. This website counts visits and page speed with Vercel. The extension does not.</p>
+    <div>
+      <p>Made by <a class="by" href="https://somraj.net" rel="author">somraj<span>.net</span></a></p>
+      <p>Gipidy is not connected to OpenAI.</p>
+    </div>
     <nav aria-label="Footer">
+      <a href="https://chromewebstore.google.com/detail/gipidy-aeo-insights-from/fdbgmpcghliclmdjijpdooljkeihpjka">Chrome Web Store</a>
       <a href="https://github.com/Somraj-234/gipidy">Source code</a>
       <a href="https://github.com/Somraj-234/gipidy/blob/main/LICENSE">MIT licence</a>
       <a href="https://github.com/Somraj-234/gipidy/issues">Report a problem</a>
+      <a href="/privacy/">Privacy policy</a>
     </nav>
   </footer>
 </body>
